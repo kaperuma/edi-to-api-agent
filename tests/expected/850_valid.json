@@ -1,0 +1,26 @@
+{
+  "po_number": "PO45001",
+  "purpose": "original",
+  "order_type": "SA",
+  "order_date": "2026-12-08",
+  "requested_delivery": "2026-12-15",
+  "department": "042",
+  "sender": "ACMEBUYER",
+  "receiver": "SUMMITMFG",
+  "control_number": "000000101",
+  "ship_to": {
+    "name": "ACME PUMPS DC",
+    "location_code": "0042",
+    "address": "1200 INDUSTRIAL BLVD",
+    "city": "DALLAS",
+    "state": "TX",
+    "postal_code": "75201"
+  },
+  "lines": [
+    {"line": 1, "quantity": "100", "uom": "EA", "unit_price": "12.50", "buyer_part": "AP-1001",
+     "vendor_part": "SM-77810", "description": "3/4 IN BRASS VALVE", "extended": "1250.00"},
+    {"line": 2, "quantity": "24", "uom": "CS", "unit_price": "48.00", "buyer_part": "AP-2040",
+     "vendor_part": "SM-55102", "description": "GASKET KIT", "extended": "1152.00"}
+  ],
+  "total": "2402.00"
+}

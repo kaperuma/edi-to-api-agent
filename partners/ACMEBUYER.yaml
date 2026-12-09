@@ -1,0 +1,13 @@
+# Approved trading partner profile (synthetic).
+# Drafted by AI from partners/guides/ACMEBUYER_850_guide.md
+# (onboarding/draft_profile.py), then reviewed and approved by an EDI analyst.
+partner_id: ACMEBUYER
+name: Acme Pumps (synthetic)
+version: "004010"
+transaction_sets: ["850", "856"]
+required_segments: [BEG, "N1*ST", PO1, CTT]
+allowed_uom: [EA, CS]
+part_qualifiers:
+  buyer: BP
+  vendor: VP
+contact: edi-support@acme-pumps.example

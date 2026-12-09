@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+.aws-sam/
+*.pyc
+partners/drafts/

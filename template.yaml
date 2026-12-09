@@ -1,0 +1,48 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: EDI-to-API agent (demo) - deterministic X12 translation with an advisory AI layer
+
+Parameters:
+  Explainer:
+    Type: String
+    AllowedValues: [template, bedrock]
+    Default: template
+    Description: "template = offline explanations; bedrock = AI explanations"
+  BedrockModelId:
+    Type: String
+    Default: ""
+    Description: Model ID or inference profile enabled in your account (needed when Explainer=bedrock)
+
+Resources:
+  EdiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: edi_api.handler.lambda_handler
+      Runtime: python3.12
+      MemorySize: 256
+      Timeout: 30
+      Environment:
+        Variables:
+          EXPLAINER: !Ref Explainer
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource: "*"
+      Events:
+        Po850:
+          Type: HttpApi
+          Properties:
+            Path: /edi/850
+            Method: post
+        Asn856:
+          Type: HttpApi
+          Properties:
+            Path: /edi/856/reconcile
+            Method: post
+
+Outputs:
+  ApiBaseUrl:
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
